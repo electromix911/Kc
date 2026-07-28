@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 Para Karen 💉</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#dff7ff,#ffffff,#e9fff3);
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+text-align:center;
+}
+
+.contenedor{
+width:90%;
+max-width:420px;
+background:rgba(255,255,255,.9);
+padding:20px;
+border-radius:20px;
+box-shadow:0 0 20px rgba(0,0,0,.15);
+z-index:2;
+}
+
+h1{
+color:#0b8d8d;
+margin-bottom:15px;
+font-size:30px;
+}
+
+p{
+font-size:18px;
+line-height:1.6;
+color:#333;
+}
+
+button{
+margin-top:20px;
+padding:14px 28px;
+font-size:22px;
+border:none;
+border-radius:40px;
+background:#00b894;
+color:white;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 15px #00b894;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+img{
+display:none;
+margin-top:20px;
+width:230px;
+border-radius:18px;
+border:5px solid white;
+box-shadow:0 0 20px #00b894;
+}
+
+.flotante{
+position:absolute;
+font-size:30px;
+animation:subir linear infinite;
+pointer-events:none;
+}
+
+@keyframes subir{
+0%{
+transform:translateY(110vh);
+opacity:0;
+}
+100%{
+transform:translateY(-120px);
+opacity:1;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>🎓💉 ¡Felicitaciones atrasadas! 💉🎓</h1>
+
+<p>
+<b>Karen</b>, me alegra mucho que hayas cumplido esta meta. 👩‍⚕️💙<br><br>
+
+Estoy seguro de que serás una excelente enfermera.<br><br>
+
+Y aunque no quieras salir conmigo 😅, este pequeño detallito es para ti, bonita. 🌷
+</p>
+
+<button onclick="mostrarFoto()">💉 Presióname</button>
+
+<br>
+
+<img id="foto" src="karen.jpg" alt="Karen">
+
+</div>
+
+<script>
+
+function mostrarFoto(){
+document.getElementById("foto").style.display="block";
+}
+
+const objetos=[
+"💉","🩺","💊","🩹","🏥","👩‍⚕️","❤️","🎓"
+];
+
+function crear(){
+
+let e=document.createElement("div");
+
+e.className="flotante";
+
+e.innerHTML=objetos[Math.floor(Math.random()*objetos.length)];
+
+e.style.left=Math.random()*100+"vw";
+
+e.style.animationDuration=(4+Math.random()*3)+"s";
+
+e.style.fontSize=(25+Math.random()*20)+"px";
+
+document.body.appendChild(e);
+
+setTimeout(()=>{
+e.remove();
+},7000);
+
+}
+
+setInterval(crear,300);
+
+</script>
+
+</body>
+</html>
